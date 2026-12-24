@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.0.0](https://github.com/Arsikman/cart-svc/compare/v1.0.0...v2.0.0) (2026-12-24)
+
+
+### ⚠ BREAKING CHANGES
+
+* drop /v1 API ([#6](https://github.com/Arsikman/cart-svc/issues/6))
+
+### Features
+
+* drop /v1 API ([#6](https://github.com/Arsikman/cart-svc/issues/6)) ([2d798af](https://github.com/Arsikman/cart-svc/commit/2d798af489fec43196452657bb86efad27bffcd9))
+* promo codes ([#4](https://github.com/Arsikman/cart-svc/issues/4)) ([424ae83](https://github.com/Arsikman/cart-svc/commit/424ae833543e0e4f2e3df9ba204ccd27a4470dcf))
+
 ## 1.0.0 (2026-12-24)
 
 
