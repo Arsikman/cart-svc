@@ -17,6 +17,7 @@ concurrency:
   group: release
 jobs:
   tag:
+    environment: release
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
