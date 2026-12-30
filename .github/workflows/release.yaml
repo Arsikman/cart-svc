@@ -1,0 +1,49 @@
+name: release
+run-name: "Релиз от ${{ github.actor }}: ${{ inputs.note }}"
+on:
+  workflow_dispatch:
+    inputs:
+      note:
+        description: "Что выпускаем (одна строка)"
+        type: string
+        required: true
+      dry_run:
+        description: "Только показать номер, ничего не выпускать"
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency:
+  group: release
+jobs:
+  tag:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: tag
+        env:
+          NOTE: ${{ inputs.note }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "::error::Релиз выпускаем только из main"
+            exit 1
+          fi
+          day=$(TZ=Europe/Warsaw date +%Y.%m.%d)
+          tag=$day
+          n=2
+          while git rev-parse -q --verify "refs/tags/$tag" >/dev/null; do
+            tag="$day-$n"
+            n=$((n + 1))
+          done
+          if [ "$DRY_RUN" = "true" ]; then
+            echo "Репетиция: вышел бы $tag" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "$GITHUB_ACTOR"
+          git config user.email "$GITHUB_ACTOR@users.noreply.github.com"
+          git tag -a "$tag" -m "$NOTE"
+          git push origin "refs/tags/$tag"
+          echo "Выпущен $tag: $NOTE" | tee -a "$GITHUB_STEP_SUMMARY"
